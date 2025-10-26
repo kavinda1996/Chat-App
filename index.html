@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MOS Burgers - Order your favorite burgers online!">
+  <title>MOS Burgers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <h1>MOS Burgers</h1>
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="menu">
+      <h2>Our Menu</h2>
+      <div id="menu-container"></div>
+    </section>
+
+    <section id="order">
+      <h2>Place Your Order</h2>
+      <form id="order-form">
+        <label for="item">Select Item:</label>
+        <select id="item"></select>
+        
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" min="1" value="1">
+
+        <button type="button" id="add-to-cart">Add to Cart</button>
+      </form>
+    </section>
+
+    <section id="cart">
+      <h2>Your Cart</h2>
+      <ul id="cart-items"></ul>
+      <p id="total-price">Total: $0.00</p>
+      <button id="checkout">Checkout</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 MOS Burgers. All rights reserved.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  header {
+    background-color: #ff5733;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+  }
+  
+  header nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+  
+  header nav ul li a {
+    color: white;
+    text-decoration: none;
+  }
+  
+  main {
+    padding: 2rem;
+  }
+  
+  h2 {
+    color: #ff5733;
+  }
+  
+  #menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  
+  #menu-container div {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    text-align: center;
+    border-radius: 8px;
+  }
+  
+  #cart {
+    margin-top: 2rem;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+  
+  footer {
+    text-align: center;
+    background-color: #333;
+    color: white;
+    padding: 1rem;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+  }
+  
+
+// Sample menu items
+const menuItems = [
+    { id: 1, name: "Cheese Burger", price: 5.99 },
+    { id: 2, name: "Chicken Submarine", price: 6.99 },
+    { id: 3, name: "Veggie Burger", price: 4.99 },
+    { id: 4, name: "Soft Drink", price: 1.99 }
+  ];
+  
+  // Populate menu
+  const menuContainer = document.getElementById("menu-container");
+  menuItems.forEach(item => {
+    const menuItem = document.createElement("div");
+    menuItem.innerHTML = `
+      <h3>${item.name}</h3>
+      <p>Price: $${item.price.toFixed(2)}</p>
+    `;
+    menuContainer.appendChild(menuItem);
+  });
+  
+  // Populate item dropdown
+  const itemDropdown = document.getElementById("item");
+  menuItems.forEach(item => {
+    const option = document.createElement("option");
+    option.value = item.id;
+    option.textContent = item.name;
+    itemDropdown.appendChild(option);
+  });
+  
+  // Cart functionality
+  let cart = [];
+  const cartItems = document.getElementById("cart-items");
+  const totalPrice = document.getElementById("total-price");
+  
+  document.getElementById("add-to-cart").addEventListener("click", () => {
+    const selectedItemId = parseInt(itemDropdown.value);
+    const quantity = parseInt(document.getElementById("quantity").value);
+  
+    const item = menuItems.find(i => i.id === selectedItemId);
+    const cartItem = { ...item, quantity };
+  
+    cart.push(cartItem);
+    updateCart();
+  });
+  
+  function updateCart() {
+    cartItems.innerHTML = "";
+    let total = 0;
+  
+    cart.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = `${item.name} x ${item.quantity} - $${(item.price * item.quantity).toFixed(2)}`;
+      cartItems.appendChild(li);
+      total += item.price * item.quantity;
+    });
+  
+    totalPrice.textContent = `Total: $${total.toFixed(2)}`;
+  }
+  
+  // Checkout
+  document.getElementById("checkout").addEventListener("click", () => {
+    alert("Thank you for your order!");
+    cart = [];
+    updateCart();
+  });
+  
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+const menuItems = [
+    { id: 1, name: "Cheese Burger", price: 79.99 },
+    { id: 2, name: "Chicken Submarine", price: 89.99 },
+    { id: 3, name: "Veggie Burger", price: 49.99 },
+    { id: 4, name: "Soft Drink", price: 59.99 },
+    { id: 5, name: "Ice cream", price: 99.99 }
+  ];
+  
+  // Populate the item dropdown
+  const itemDropdown = document.getElementById("item");
+  menuItems.forEach(item => {
+    const option = document.createElement("option");
+    option.value = item.id;
+    option.textContent = item.name;
+    itemDropdown.appendChild(option);
+  });
+  
+  // Cart functionality
+  let cart = [];
+  const cartItems = document.getElementById("cart-items");
+  const totalPrice = document.getElementById("total-price");
+  
+  document.getElementById("add-to-cart").addEventListener("click", () => {
+    const selectedOptions = Array.from(itemDropdown.selectedOptions); // Get selected items
+    const quantity = parseInt(document.getElementById("quantity").value);
+  
+    selectedOptions.forEach(option => {
+      const selectedItemId = parseInt(option.value);
+      const item = menuItems.find(i => i.id === selectedItemId);
+      
+      // Check if item already exists in cart
+      const existingCartItem = cart.find(cartItem => cartItem.id === item.id);
+      if (existingCartItem) {
+        existingCartItem.quantity += quantity; // Update quantity if already in cart
+      } else {
+        const cartItem = { ...item, quantity };
+        cart.push(cartItem); // Add new item to cart
+      }
+    });
+  
+    updateCart();
+  });
+  
+  function updateCart() {
+    cartItems.innerHTML = "";
+    let total = 0;
+  
+    cart.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = `${item.name} x ${item.quantity} - Rs.${(item.price * item.quantity).toFixed(2)}`;
+      cartItems.appendChild(li);
+      total += item.price * item.quantity;
+    });
+  
+    totalPrice.textContent = `Total: Rs.${total.toFixed(2)}`;
+  }
+  
+  // Checkout
+  document.getElementById("checkout").addEventListener("click", () => {
+    alert("Thank you for your order!");
+    cart = [];
+    updateCart();
+  });
+  
+  
+   
+
